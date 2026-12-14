@@ -67,6 +67,8 @@ python -m queueboard.worker
 
 ## 검증 실행
 
+브로커 없이도 `python -m unittest discover -s tests -v`로 입력 검증, 발행 영수증, 브로커/Redis 장애 시 503 응답을 확인할 수 있습니다. 이 단위 테스트는 외부 서비스를 모의 처리합니다. 실제 재처리와 복구는 아래 Kafka·Redis 통합 검증을 사용하세요.
+
 ```sh
 python -m unittest discover -s tests -v
 docker compose up -d --wait
